@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adithyaa U - Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .resume-container {
+            width: 850px;
+            background: #ffffff;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .name-section h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .name-section .title {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.9;
+            color: #bfdbfe;
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info p {
+            font-size: 13px;
+            margin-bottom: 6px;
+            opacity: 0.9;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 50px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2563eb;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        /* Objective */
+        .objective-text {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        /* Education */
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 20px 25px;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .education-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .education-details p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .education-year {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563eb;
+            background: #dbeafe;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: #f1f5f9;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skill-tag:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Skills Categories */
+        .skills-category {
+            margin-bottom: 15px;
+        }
+
+        .skills-category h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Experience/Internship */
+        .internship-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #16a34a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .internship-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #166534;
+            margin-bottom: 5px;
+        }
+
+        .internship-info p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .status-badge {
+            background: #16a34a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Certifications */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .certification-card {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e9d5ff;
+            transition: all 0.3s ease;
+        }
+
+        .certification-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.1);
+        }
+
+        .certification-card .icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .certification-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #7c3aed;
+            margin-bottom: 5px;
+        }
+
+        .certification-card p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #d97706;
+        }
+
+        .project-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 8px;
+        }
+
+        .project-card p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #fbbf24;
+            color: #78350f;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Languages */
+        .languages-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .language-card {
+            flex: 1;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+
+        .language-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .language-card p {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        /* Achievements */
+        .achievements-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 3px solid #2563eb;
+        }
+
+        .achievement-icon {
+            font-size: 20px;
+        }
+
+        .achievement-text {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* Interests */
+        .interests-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .interest-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .interest-item .icon {
+            font-size: 16px;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #f8fafc;
+            padding: 20px 50px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .resume-container {
+                box-shadow: none;
+                width: 100%;
+            }
+
+            .skill-tag:hover {
+                background: #f1f5f9;
+                color: #475569;
+                transform: none;
+            }
+
+            .certification-card:hover,
+            .project-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .resume-container {
+                width: 100%;
+            }
+
+            .header {
+                padding: 30px;
+            }
+
+            .main-content {
+                padding: 30px;
+            }
+
+            .certifications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="name-section">
+                    <h1>ADITHYAA U</h1>
+                    <p class="title">BCA (AI & Data Science) Student</p>
+                </div>
+                <div class="contact-info">
+                    <p>📍 Palakkad, Kerala, India</p>
+                    <p>📱 +91 7025739115</p>
+                    <p>✉️ <a href="mailto:adithxa41022@gmail.com">adithxa41022@gmail.com</a></p>
+                    <p>🔗 <a href="https://www.linkedin.com/in/adithya-u-389a38373" target="_blank">LinkedIn Profile</a></p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Career Objective -->
+            <section class="section">
+                <h2 class="section-title">Career Objective</h2>
+                <p class="objective-text">
+                    Motivated and detail-oriented BCA (AI & Data Science) student with a strong foundation in data analytics, Python programming, and creative design. Seeking internship and entry-level opportunities to apply technical skills in AI, data science, and content creation while contributing to innovative projects in a dynamic organization.
+                </p>
+            </section>
+
+            <!-- Education -->
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="education-item">
+                    <div class="education-details">
+                        <h3>Bachelor of Computer Applications (AI & Data Science)</h3>
+                        <p>Yuvakshetra Institute of Management Studies, Palakkad, Kerala</p>
+                    </div>
+                    <span class="education-year">2024 - 2027</span>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                
+                <div class="skills-category">
+                    <h4>Programming & Development</h4>
+                    <div class="skills-grid">
+                        <span class="skill-tag">🐍 Python</span>
+                        <span class="skill-tag">🌐 HTML</span>
+                        <span class="skill-tag">🎨 CSS</span>
+                        <span class="skill-tag">🗄️ MySQL</span>
+                        <span class="skill-tag">📊 DBMS</span>
+                    </div>
+                </div>
+
+                <div class="skills-category" style="margin-top: 15px;">
+                    <h4>AI & Data Science</h4>
+                    <div class="skills-grid">
+                        <span class="skill-tag">🤖 AI Tools</span>
+                        <span class="skill-tag">📈 Data Analytics</span>
+                        <span class="skill-tag">🧠 Machine Learning</span>
+                    </div>
+                </div>
+
+                <div class="skills-category" style="margin-top: 15px;">
+                    <h4>Design & Creative</h4>
+                    <div class="skills-grid">
+                        <span class="skill-tag">🎨 Canva</span>
+                        <span class="skill-tag">🎬 Video Editing</span>
+                        <span class="skill-tag">🖼️ GIMP</span>
+                        <span class="skill-tag">✍️ Content Creation</span>
+                    </div>
+                </div>
+
+                <div class="skills-category" style="margin-top: 15px;">
+                    <h4>Tools & Office</h4>
+                    <div class="skills-grid">
+                        <span class="skill-tag">📂 GitHub</span>
+                        <span class="skill-tag">📄 Microsoft Office</span>
+                        <span class="skill-tag">📱 Social Media Management</span>
+                        <span class="skill-tag">📑 PDF Tools</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Internship -->
+            <section class="section">
+                <h2 class="section-title">Internship</h2>
+                <div class="internship-card">
+                    <div class="internship-info">
+                        <h3>🎓 Intern at IIT Palakkad</h3>
+                        <p>Gaining hands-on experience in research methodologies and technical problem-solving in an academic and innovation-driven environment.</p>
+                    </div>
+                    <span class="status-badge">● Ongoing</span>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="section">
+                <h2 class="section-title">Certifications</h2>
+                <div class="certifications-grid">
+                    <div class="certification-card">
+                        <div class="icon">📊</div>
+                        <h4>Data Analytics</h4>
+                        <p>Srishti Innovations</p>
+                    </div>
+                    <div class="certification-card">
+                        <div class="icon">🐍</div>
+                        <h4>Python with AI & ML</h4>
+                        <p>Star Innovations</p>
+                    </div>
+                    <div class="certification-card">
+                        <div class="icon">🖼️</div>
+                        <h4>GIMP Image Editing</h4>
+                        <p>IIT Bombay</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="section">
+                <h2 class="section-title">Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h4>📊 Data Analytics Project</h4>
+                        <p>Performed data cleaning, analysis, and visualization using analytical tools and techniques to derive actionable insights from datasets.</p>
+                        <span class="project-tag">Srishti Innovations</span>
+                    </div>
+                    <div class="project-card">
+                        <h4>🤖 Python AI & ML Project</h4>
+                        <p>Developed Python-based solutions applying artificial intelligence and machine learning concepts to solve real-world problems.</p>
+                        <span class="project-tag">Star Innovations</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Two Column Section -->
+            <div class="two-column">
+                <!-- Languages -->
+                <section class="section">
+                    <h2 class="section-title">Languages</h2>
+                    <div class="languages-container">
+                        <div class="language-card">
+                            <h4>🇬🇧 English</h4>
+                            <p>Professional Proficiency</p>
+                        </div>
+                        <div class="language-card">
+                            <h4>🇮🇳 Malayalam</h4>
+                            <p>Native Proficiency</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interests -->
+                <section class="section">
+                    <h2 class="section-title">Interests</h2>
+                    <div class="interests-container">
+                        <span class="interest-item">
+                            <span class="icon">🤖</span>
+                            AI
+                        </span>
+                        <span class="interest-item">
+                            <span class="icon">🎬</span>
+                            Editing
+                        </span>
+                        <span class="interest-item">
+                            <span class="icon">✍️</span>
+                            Writing
+                        </span>
+                        <span class="interest-item">
+                            <span class="icon">🎨</span>
+                            Canva
+                        </span>
+                        <span class="interest-item">
+                            <span class="icon">📱</span>
+                            Content Creation
+                        </span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Achievements -->
+            <section class="section">
+                <h2 class="section-title">Achievements</h2>
+                <div class="achievements-list">
+                    <div class="achievement-item">
+                        <span class="achievement-icon">🏆</span>
+                        <span class="achievement-text">Selected for prestigious internship at <strong>IIT Palakkad</strong>, a premier national institute</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-icon">📜</span>
+                        <span class="achievement-text">Completed industry-recognized certifications from <strong>IIT Bombay</strong>, <strong>Srishti Innovations</strong>, and <strong>Star Innovations</strong></span>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-icon">💡</span>
+                        <span class="achievement-text">Demonstrated initiative by pursuing diverse skill development in AI, design, and content creation during undergraduate studies</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>ADITHYAA U | BCA (AI & Data Science) | adithxa41022@gmail.com | +91 7025739115</p>
+        </footer>
+    </div>
+</body>
+</html>
